@@ -1,0 +1,123 @@
+{
+  "source": "20261206T-trusted-pilot-final-27992ee4",
+  "aiRevision": "27992ee464a7b280a1e2807d264f30cedbea753a",
+  "coreRevision": "54aa640de5bb9ac9401e73d2981a197a83f41e00",
+  "scenes": [
+    {
+      "title": "Fact lookup \u00b7 FULL",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "model": "Qwen/Qwen3-0.6B",
+      "ranks": [
+        {
+          "label": "MEDIUM",
+          "score": 0.9148241281509399
+        },
+        {
+          "label": "SIMPLE",
+          "score": 0.30919966101646423
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.16678093373775482
+        },
+        {
+          "label": "REASONING",
+          "score": -0.4944809079170227
+        }
+      ],
+      "requestId": "history-proof_vs_fact-simple",
+      "path": "/v1/chat/completions",
+      "outputLimit": 32,
+      "firstEventMs": null,
+      "terminalMs": null,
+      "classifierMs": 53
+    },
+    {
+      "title": "Proof \u00b7 FULL",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "model": "Qwen/Qwen3-1.7B",
+      "ranks": [
+        {
+          "label": "REASONING",
+          "score": 0.9869053959846497
+        },
+        {
+          "label": "MEDIUM",
+          "score": -0.21444903314113617
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.3379267156124115
+        },
+        {
+          "label": "SIMPLE",
+          "score": -0.458484947681427
+        }
+      ],
+      "requestId": "history-proof_vs_fact-high",
+      "path": "/v1/chat/completions",
+      "outputLimit": 32,
+      "firstEventMs": null,
+      "terminalMs": null,
+      "classifierMs": 59
+    },
+    {
+      "title": "Proof \u00b7 latest turn",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "model": "Qwen/Qwen3-0.6B",
+      "ranks": [
+        {
+          "label": "MEDIUM",
+          "score": 0.9786000847816467
+        },
+        {
+          "label": "SIMPLE",
+          "score": 0.1080453172326088
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.13014459609985352
+        },
+        {
+          "label": "REASONING",
+          "score": -0.41027316451072693
+        }
+      ],
+      "requestId": "history-proof_vs_fact-latest-turn-only",
+      "path": "/v1/chat/completions",
+      "outputLimit": 32,
+      "firstEventMs": null,
+      "terminalMs": null,
+      "classifierMs": 34
+    },
+    {
+      "title": "Streaming proof",
+      "requestedModel": "Qwen/Qwen3-1.7B",
+      "model": "Qwen/Qwen3-0.6B",
+      "ranks": [
+        {
+          "label": "SIMPLE",
+          "score": 0.8241604566574097
+        },
+        {
+          "label": "MEDIUM",
+          "score": 0.47810444235801697
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.26270145177841187
+        },
+        {
+          "label": "REASONING",
+          "score": -0.5633715987205505
+        }
+      ],
+      "requestId": "pilot-auto-progressive-sse",
+      "path": "/v1/chat/completions",
+      "outputLimit": 8,
+      "firstEventMs": 70.72043232619762,
+      "terminalMs": 210.1621711626649,
+      "classifierMs": 3
+    }
+  ]
+}

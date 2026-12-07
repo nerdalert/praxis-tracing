@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praxis · Semantic Routing</title>
+<link rel="stylesheet" href="weighted-reference.css">
+<link rel="stylesheet" href="dynamo.css">
+<link rel="stylesheet" href="theme.css?v=recording-20261207b">
+<script type="module" src="dashboard.js?v=recording-20261207"></script>
+</head>
+<body>
+<div class="app weighted-dashboard dynamo-dashboard semantic-dashboard">
+<header class="app-header">
+  <div class="brand"><div class="brand-mark" aria-hidden="true">P</div><div><h1>Praxis · Semantic Routing</h1><p>Multi-turn model selection</p></div></div>
+  <div class="header-actions"><a class="source-identity-link" href="#identity" id="revision">Loading source</a><span class="badge badge-source">Recorded Kind replay</span></div>
+</header>
+<main class="dynamo-main">
+  <section class="panel demo-guide dynamo-intro">
+    <div class="panel-heading compact"><div><span class="eyebrow">Semantic routing pilot</span><h2>Same final turn. Different model.</h2></div><span class="badge badge-source">Opt-in auto routing</span></div>
+    <p class="panel-note guide-intro">Choose a conversation and start the replay. Compare the complexity label with the model Praxis sent to the backend.</p>
+  </section>
+  <section class="status-strip dynamo-status-strip" aria-label="Demo status">
+    <div class="status-item"><span class="status-dot normal"></span><span>Request source</span><strong>RECORDED KIND</strong></div>
+    <div class="status-item"><span class="status-dot normal"></span><span>Classification</span><strong>COMPLEXITY</strong></div>
+    <div class="status-item"><span class="status-dot unknown"></span><span>Generation</span><strong>SIMULATED</strong></div>
+  </section>
+  <section class="weighted-grid semantic-workbench">
+    <article class="panel composer">
+      <div class="panel-heading compact"><div><h2>Choose a conversation</h2></div></div>
+      <div class="panel-body">
+        <label for="case">Conversation</label><select id="case"></select>
+        <div class="conversation" id="conversation"></div>
+        <div class="button-row"><button type="button" class="primary-button" id="start" disabled>▶ Replay request</button><button type="button" class="secondary-button" id="reset" disabled>Reset requests</button></div>
+        <p class="operation-status" id="operation" role="status">Loading recorded receipts…</p>
+      </div>
+    </article>
+    <article class="panel topology-panel semantic-topology">
+      <div class="panel-heading compact"><div><span class="eyebrow">Request path</span><h2>How this request is routed</h2></div><span class="badge" id="phase">Ready to replay</span></div>
+      <div class="route-graphic" id="route-graphic" data-stage="-1">
+        <ol class="route-stages" id="path" aria-label="Request stages">
+          <li><strong>Chat history</strong><small>Client request</small></li>
+          <li><strong>Access check</strong><small>Praxis verifies permission</small></li>
+          <li><strong>Complexity</strong><small>Classifier ranks the request</small></li>
+          <li><strong>Model selection</strong><small>Praxis applies policy</small></li>
+        </ol>
+        <svg class="route-fork" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+          <path class="route-edge small" d="M525 0 V8 Q525 22 505 22 H170 Q150 22 150 37 V44"/>
+          <path class="route-edge large" d="M525 0 V9 Q525 22 490 22 H474 Q450 22 450 38 V44"/>
+        </svg>
+        <span class="route-announcement" id="backend" aria-live="polite">No request replayed</span>
+      </div>
+      <div class="semantic-pools" id="pools"></div>
+      <p class="route-caption">Operators configure which models serve each tier in Praxis. Running routine requests on an on-premises model and reserving off-premises frontier models, such as those from OpenAI or Anthropic, for tougher requests can reduce inference costs.</p>
+    </article>
+  </section>
+  <section class="weighted-lower semantic-results">
+    <article class="panel">
+      <div class="panel-heading compact"><div><span class="eyebrow">Classifier result</span><h2>Complexity score and rank</h2></div><span class="badge" id="classifier">Awaiting request</span></div>
+      <div class="table-wrap"><table class="request-table"><thead><tr><th>Rank</th><th>Label</th><th>Cosine similarity</th></tr></thead><tbody id="ranks"></tbody></table></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading compact"><div><span class="eyebrow">Inference verification</span><h2>Backend receipt</h2></div><span class="badge" id="receipt-status">Awaiting request</span></div>
+      <dl class="panel-body receipt" id="receipt"></dl>
+    </article>
+  </section>
+  <section class="panel request-stream">
+    <div class="panel-heading compact"><div><span class="eyebrow">Request ledger</span><h2>Recent routed requests</h2></div><span class="badge" id="total">0 requests</span></div>
+    <div class="table-wrap"><table class="request-table"><thead><tr><th>Case</th><th>Complexity</th><th>Selected model</th><th>Request ID</th></tr></thead><tbody id="ledger"></tbody></table></div>
+  </section>
+  <details class="identity-details" id="identity"><summary>Qualification source</summary><p id="source"></p><p>This run used an llm-d classifier with a MiniLM encoder. Praxis owns model selection. The backend receipts come from vLLM VCR simulators. Stage highlights show the request sequence. Replay sends no inference traffic.</p></details>
+</main>
+</div>
+<noscript>Enable JavaScript to replay the recorded requests.</noscript>
+<script>
+window.setTimeout(() => {
+  const status = document.getElementById('operation');
+  if (status.textContent === 'Loading recorded receipts…') {
+    status.textContent = 'The replay did not load. Open the dashboard over HTTP and reload the page.';
+  }
+}, 6000);
+</script>
+</body>
+</html>

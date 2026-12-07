@@ -1,0 +1,52 @@
+/* Semantic-specific layout using the Dynamo dashboard's base styles. */
+.semantic-workbench,.semantic-results{display:grid;grid-template-columns:minmax(280px,0.9fr) minmax(0,1.4fr);gap:12px}
+.semantic-results{grid-template-columns:1fr 1fr}
+.semantic-dashboard .panel-heading h2{font-size:16px}
+.semantic-dashboard .panel-body{padding:0 15px 12px}
+.composer label{display:block;font-weight:650;margin-bottom:4px}
+.composer select{width:100%;padding:6px;border:1px solid var(--border-strong);border-radius:3px;background:var(--surface)}
+.conversation{margin:8px 0;padding:8px 10px;background:var(--surface-subtle);border-left:3px solid var(--primary);min-height:52px}
+.conversation p{margin:0}.conversation p+p{margin-top:4px;font-weight:650}
+.operation-status{margin:7px 0 0;color:var(--muted-foreground);min-height:18px}
+.semantic-topology .topology-canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 12px 8px;padding:0;background:transparent;min-height:0}
+.semantic-topology .topology-node{min-width:0;text-align:left;padding:8px;overflow-wrap:anywhere;border:1px solid var(--border)}
+.semantic-topology .topology-node.active{border-color:var(--primary);background:var(--primary-subtle)}
+.semantic-pools{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
+.semantic-pools article{padding:9px;background:var(--surface-subtle);border:1px solid var(--border);min-width:0}
+.semantic-pools article.selected{border-color:var(--success)}
+.semantic-pools strong,.semantic-pools small{display:block;overflow-wrap:anywhere}
+.semantic-pools span{display:block;font-weight:650;margin-top:3px}
+.route-caption{margin:0;padding:0 12px 12px;color:var(--muted-foreground)}
+.semantic-dashboard .request-table{width:100%;min-width:0}
+.semantic-dashboard .request-table td{overflow-wrap:anywhere}
+.semantic-dashboard .table-wrap{overflow:auto}
+.receipt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;margin:0}
+.receipt dd{margin:0;overflow-wrap:anywhere}
+.receipt dt{color:var(--muted-foreground)}
+.semantic-dashboard button:focus-visible,.semantic-dashboard select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+@media(max-width:850px){.semantic-workbench,.semantic-results{grid-template-columns:1fr}.semantic-dashboard .dynamo-main{padding-inline:14px}}
+@media(max-width:540px){.semantic-dashboard .app-header{padding:9px 14px;flex-wrap:wrap;gap:6px}.semantic-dashboard .source-identity-link{display:none}.semantic-dashboard .status-strip{grid-template-columns:1fr}.semantic-topology .topology-canvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.semantic-dashboard .semantic-workbench,.semantic-dashboard .semantic-results{width:100%;max-width:none;margin:0;align-items:stretch}
+.semantic-workbench{order:3}.semantic-results{order:4}.semantic-dashboard .request-stream{order:5;margin:0;width:100%;max-width:none}.semantic-dashboard .dynamo-intro,.semantic-dashboard .status-strip{width:100%;max-width:none}
+.semantic-dashboard .semantic-topology{margin:0}.semantic-dashboard .semantic-topology .topology-canvas{height:auto;grid-auto-rows:minmax(72px,auto)}
+.route-graphic{margin:0 12px;position:relative}
+.route-stages{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0;gap:14px}
+.route-stages li{min-width:0;position:relative;border:1px solid var(--border);border-radius:4px;padding:12px 8px;min-height:70px;background:var(--surface-subtle);transition:background .15s,border-color .15s}
+.route-stages li:not(:last-child)::after{position:absolute;content:"→";right:-14px;top:42%;width:13px;text-align:center;color:var(--muted-foreground)}
+.route-stages li.visited::after{color:var(--primary)}
+.route-stages li strong,.route-stages li small{display:block;overflow-wrap:anywhere}
+.route-stages li small{line-height:1.25;color:var(--muted-foreground)}
+.route-stages li.active{border-color:var(--primary);background:var(--primary-subtle)}
+.route-stages li.visited{border-color:var(--border-strong)}
+.route-fork{display:block;width:100%;height:32px;overflow:visible}
+.route-edge{fill:none;stroke:var(--border-strong);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.route-graphic[data-route=small] .route-edge.small,.route-graphic[data-route=large] .route-edge.large{stroke:#b00000;stroke-width:3;stroke-dasharray:9 5;animation:route-flow .8s linear 3}
+@keyframes route-flow{to{stroke-dashoffset:-28}}
+.semantic-pools article.selected{background:#eef8ec;border-color:var(--success);box-shadow:inset 3px 0 0 var(--success)}
+.route-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rank-meter{position:relative;display:inline-block;height:9px;width:clamp(36px,10vw,140px);vertical-align:middle;background:var(--surface-subtle);margin-inline-start:8px}
+.rank-meter::after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid var(--border-strong)}
+.rank-meter i{position:absolute;top:1px;bottom:1px}.rank-meter .positive{left:50%;background:#b00000}.rank-meter .negative{right:50%;background:#6a6e73}
+@media(prefers-reduced-motion:reduce){.route-edge,.route-stages li{animation:none!important;transition:none}}
+
+.composer #start{min-height:44px;padding:0 20px;font-size:15px;font-weight:700}.composer .button-row{flex-wrap:wrap;gap:8px}.composer .conversation{margin-bottom:14px}
