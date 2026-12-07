@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Praxis · Native semantic routing replay</title>
+  <link rel="stylesheet" href="weighted-reference.css">
+  <link rel="stylesheet" href="dynamo.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="native-demo.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <div class="native-shell">
+    <header class="native-header">
+      <a class="brand" href="#top" aria-label="Praxis semantic routing replay home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>Praxis · Semantic Routing</strong><small>Native Kubernetes replay</small></span>
+      </a>
+      <div class="header-meta">
+        <a href="#qualification" id="revision">Loading source</a>
+        <span class="recorded-badge">Recorded Kubernetes replay</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-panel panel">
+        <div>
+          <p class="eyebrow">Real native classifier · simulated generation</p>
+          <h1>Same final question.<br><span>Different supplied history.</span></h1>
+          <p class="lede">Praxis classifies the ordered messages in each request, applies operator policy, and sends the selected model to an eligible backend.</p>
+        </div>
+        <div class="mode-key" aria-label="Deployment contract">
+          <div><strong>Ordinary traffic</strong><span>Explicit model · no classifier call</span></div>
+          <div class="mode-key-auto"><strong>Admin opt-in</strong><span>Dedicated listener · auto-route</span></div>
+        </div>
+      </section>
+
+      <section class="status-row" aria-label="Replay provenance">
+        <div><span class="status-dot green"></span><span>Classifier</span><strong>Praxis native · MiniLM</strong></div>
+        <div><span class="status-dot blue"></span><span>Generation</span><strong>Simulated · vLLM VCR</strong></div>
+        <div><span class="status-dot green"></span><span>Receipts</span><strong>Independent backend capture</strong></div>
+      </section>
+
+      <section class="workbench">
+        <article class="panel conversation-panel">
+          <div class="section-head">
+            <div><p class="eyebrow">Recorded request</p><h2>Choose a conversation</h2></div>
+            <span class="pill" id="history-mode">Waiting</span>
+          </div>
+          <label for="case">Replay scene</label>
+          <select id="case" disabled aria-describedby="case-help"></select>
+          <p id="case-help" class="helper">Replay controls show saved evidence and send no inference traffic.</p>
+          <div class="context-explain" id="context-explain" aria-live="polite"></div>
+          <div class="earlier-context" id="earlier-context">
+            <h3>Earlier context</h3>
+            <ul id="context-bullets"></ul>
+          </div>
+          <div class="final-message">
+            <span>Exact final user message</span>
+            <blockquote id="final-message">Loading fixture…</blockquote>
+          </div>
+          <div class="button-row">
+            <button type="button" class="primary-button" id="start" disabled>Replay request</button>
+            <button type="button" class="secondary-button" id="reset" disabled>Reset requests</button>
+          </div>
+          <p class="operation-status" id="operation" role="status">Validating qualification evidence…</p>
+        </article>
+
+        <article class="panel route-panel">
+          <div class="section-head">
+            <div><p class="eyebrow">Gateway-owned selection</p><h2>Request path</h2></div>
+            <span class="pill" id="phase">Ready</span>
+          </div>
+          <div class="route-graphic" id="route-graphic" data-stage="-1">
+            <ol class="route-stages" id="path" aria-label="Request and model selection stages">
+              <li><strong>Chat request</strong><small>Ordered messages</small></li>
+              <li><strong>Identity + disclosure</strong><small>Authorized in test policy</small></li>
+              <li><strong>Native classifier</strong><small>Rank complexity evidence</small></li>
+              <li><strong>Praxis policy</strong><small>Select eligible model</small></li>
+              <li><strong>Backend commit</strong><small>Receipt confirms model</small></li>
+            </ol>
+            <div class="route-branch" aria-hidden="true"><span></span><span></span></div>
+            <div class="backend-cards" id="pools" aria-label="Recorded inference backends"></div>
+            <p class="backend-announcement" id="backend" aria-live="polite">No request replayed</p>
+          </div>
+          <p class="route-caption">Operators map complexity tiers to eligible models and destinations. Routine requests can stay on premises while approved frontier models, such as OpenAI or Anthropic, serve harder work. Savings depend on answer quality, utilization, pricing and workload.</p>
+        </article>
+      </section>
+
+      <section class="results-grid">
+        <article class="panel">
+          <div class="section-head">
+            <div><p class="eyebrow">Classifier evidence</p><h2>Ranked cosine similarities</h2></div>
+            <span class="pill" id="classifier">Awaiting replay</span>
+          </div>
+          <p class="helper">Similarity scores are not probabilities or calibrated confidence.</p>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Rank</th><th>Label</th><th>Cosine similarity</th></tr></thead><tbody id="ranks"><tr><td colspan="3">Choose a scene to inspect its ranking.</td></tr></tbody></table></div>
+          <p class="artifact-line" id="artifact-line"></p>
+        </article>
+        <article class="panel">
+          <div class="section-head">
+            <div><p class="eyebrow">Independent inference receipt</p><h2>What the backend received</h2></div>
+            <span class="pill" id="receipt-status">Awaiting replay</span>
+          </div>
+          <dl class="receipt-grid" id="receipt"></dl>
+          <div id="sse-proof" class="sse-proof" hidden>
+            <div class="sse-line"><span></span><span></span></div>
+            <div><strong>Progressive SSE verified</strong><small id="sse-times"></small></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel ledger-panel">
+        <div class="section-head">
+          <div><p class="eyebrow">Local replay history</p><h2>Request ledger</h2></div>
+          <span class="pill" id="total">0 requests</span>
+        </div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Replay scene</th><th>Leading label</th><th>Backend received</th><th>Request ID</th></tr></thead><tbody id="ledger"><tr><td colspan="4">Replay a saved request to add it to the ledger.</td></tr></tbody></table></div>
+      </section>
+
+      <details class="panel qualification-panel" id="qualification">
+        <summary>Qualification source and limits</summary>
+        <p id="source"></p>
+        <ul id="scope"></ul>
+        <p id="runtime-images"></p>
+        <p>This dashboard replays saved qualification evidence locally. It makes no inference calls. Synthetic Basic Auth and VCR qualify this integration and transport; production authorization and real generation quality need separate evaluation.</p>
+      </details>
+    </main>
+    <footer><span>Praxis semantic routing</span><span>One selection policy · native default for admin-enabled auto-route · llm-d remains optional</span></footer>
+  </div>
+  <noscript>Enable JavaScript to replay the recorded native evidence.</noscript>
+</body>
+</html>

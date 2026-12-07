@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "qualificationPassed": true,
+  "historical": false,
+  "source": {
+    "runId": "20261207T074202Z-1085409",
+    "cluster": "psrmtr-20261207t074202z-1085409",
+    "aiRevision": "c4b2b351a2a99b71a9e9a655513cd36cbf471ac1",
+    "coreRevision": "54aa640de5bb9ac9401e73d2981a197a83f41e00",
+    "nativeClassifierRevision": "350b5e07223dd9c2a77276909ccf340258959da6",
+    "aiLockSha256": "48049b89407b848b7c7ecbd45d82cab30f5f1f2af84a2ab0ef6b754738fa2744",
+    "nativeLockSha256": "4efc3edd270cedb6c1d7635d742f157f3654e83d46eeb476f522ba2da7daa0f2",
+    "artifactManifestSha256": "57773c6e7c10ad078dbcec94184a2a3ff1918c20cafc013dc8345f500cf1c7cb",
+    "artifactSha256": "442ffa3da25665ce45a5ffff5e606ecc586449264b7afbdbc7aaea6b5daf98b2",
+    "modelRevision": "c5f55ef419d268ba843c544dc00988d1e9878044",
+    "tokenizerRevision": "c5f55ef419d268ba843c544dc00988d1e9878044",
+    "taxonomyRevision": "scr-default-anchors-v1",
+    "classifierBackend": "native",
+    "generation": "simulated",
+    "llmDComponentsDeployed": 0,
+    "nativeClassifierImageID": "sha256:759a44c41f0c58013dfe62280f9d3b13df54f6b6a7b56c6a94e4772b6f00c42a",
+    "runtimeImages": [
+      {
+        "pod": "classifier-real-d49995b59-gjx6b",
+        "container": "http-recorder",
+        "image": "localhost/psrmtr-native-recorder:20261207T074202Z-1085409",
+        "imageID": "sha256:7eb4a38ec1b86e675c37fa3bf7e4dea4ee797b0a6da05b0bf964200224ee7945"
+      },
+      {
+        "pod": "classifier-stub-6b66d86878-87lnt",
+        "container": "http-recorder",
+        "image": "localhost/psrmtr-native-recorder:20261207T074202Z-1085409",
+        "imageID": "sha256:7eb4a38ec1b86e675c37fa3bf7e4dea4ee797b0a6da05b0bf964200224ee7945"
+      },
+      {
+        "pod": "gateway-off-6c76b68549-j2bqn",
+        "container": "praxis-ai",
+        "image": "localhost/psrmtr-ai-off:20261207T074202Z-1085409",
+        "imageID": "sha256:b63c87fd9394bc92133b87fed5c156ee7aa5110253dff5ad716eb145082b593b"
+      },
+      {
+        "pod": "gateway-on-7c69cbb99c-jx6d5",
+        "container": "praxis-ai",
+        "image": "localhost/psrmtr-ai-on:20261207T074202Z-1085409",
+        "imageID": "sha256:f1ddf3535626cf817663a929bbdea8256872af1549be8f34a46378e0fc29222e"
+      },
+      {
+        "pod": "native-classifier-8584f6b9b7-hq5cz",
+        "container": "native-classifier",
+        "image": "localhost/psrmtr-native-classifier:20261207T074202Z-1085409",
+        "imageID": "sha256:759a44c41f0c58013dfe62280f9d3b13df54f6b6a7b56c6a94e4772b6f00c42a"
+      },
+      {
+        "pod": "vcr-large-84f696df-lfz66",
+        "container": "recording-proxy",
+        "image": "localhost/psrmtr-vcr-recorder:20261207T074202Z-1085409",
+        "imageID": "sha256:61646c1e45dde350962128044894c539b4c0d9dbdf555bcfca2dcc43f523efca"
+      },
+      {
+        "pod": "vcr-large-84f696df-lfz66",
+        "container": "vcr",
+        "image": "localhost/psrmtr-vcr:20261207T074202Z-1085409",
+        "imageID": "sha256:f10e928b7dbc111d4851cd07276b9bbb3134a403c9a23681f69e7c18086d9773"
+      },
+      {
+        "pod": "vcr-small-5c7f47ff75-tfmr9",
+        "container": "recording-proxy",
+        "image": "localhost/psrmtr-vcr-recorder:20261207T074202Z-1085409",
+        "imageID": "sha256:61646c1e45dde350962128044894c539b4c0d9dbdf555bcfca2dcc43f523efca"
+      },
+      {
+        "pod": "vcr-small-5c7f47ff75-tfmr9",
+        "container": "vcr",
+        "image": "localhost/psrmtr-vcr:20261207T074202Z-1085409",
+        "imageID": "sha256:f10e928b7dbc111d4851cd07276b9bbb3134a403c9a23681f69e7c18086d9773"
+      }
+    ],
+    "receiptManifestSha256": "7e00cb963939254d2fe51d5a0ccf208634c0c03f4d2324d60c356561047b32c1",
+    "evidenceFileSha256": {
+      "summary.json": "b885279df4bf6c1e702a83180b2ec250fa5284b77e1b4c01f5c2a0a62efa0bcb",
+      "native-qualification.json": "4acf2608530fad9c012d3049d5142693f76e0456fec634af2709016df3a57f86",
+      "history-evaluation.json": "b9ca66eec50a664477ac2909a2cc53cce0672be403fa0379c7fa7f4a3d48b1f2",
+      "native-pod-inventory.json": "56dc476fa72e61aeac6eb403dd1562a0313c74fbe8624f699d3a50991c5ac066",
+      "receipts/backend-small.jsonl": "ca9fa844c078a0e74f57796fd29b9768473f423cdca7ddb5462118cc67e1bbeb",
+      "receipts/backend-small.jsonl.streams": "d6efb8dea55c8b145f4bcfe2f02e7c0c9a5f9b85a4be80707dba8ee2a8779358",
+      "receipts/backend-large.jsonl": "7815c14f791a073e9ba7557b94717d3943f9cc2fc7dbe952095bab9a46dc0c2a",
+      "receipts/backend-large.jsonl.streams": "b72352fd1de1d2048cb01ebabd60eed0304f3e003cae24a5a65f37c26dc4f7b2",
+      "receipts/classifier-real.jsonl": "a5d422bd6c447b90b82464c55bc6cc58c05bdc2cf1bb2c71201d6c1c7c36a0b3"
+    }
+  },
+  "scope": {
+    "syntheticAuthorization": true,
+    "productionAuthorizationQualified": false,
+    "realGenerationQualityQualified": false,
+    "nativeListenerRollback": "not_run",
+    "deployedHttp2SiblingCancellation": "not_run",
+    "http1Disconnect": "observed_cancelled",
+    "cleanup": "removed"
+  },
+  "scenes": [
+    {
+      "title": "Factual question · full history",
+      "requestId": "history-proof_vs_fact-simple",
+      "classifierCorrelationId": "6206669cf26449808d32000000000002",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "effectiveModel": "Qwen/Qwen3-0.6B",
+      "forwardedModel": "Qwen/Qwen3-0.6B",
+      "receivedModel": "Qwen/Qwen3-0.6B",
+      "outputLimit": 32,
+      "receivedOutputLimit": 32,
+      "selectedBackend": "Small vLLM VCR",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "topLabel": "MEDIUM",
+      "ranks": [
+        {
+          "label": "MEDIUM",
+          "score": 0.91482407
+        },
+        {
+          "label": "SIMPLE",
+          "score": 0.30919966
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.16678095
+        },
+        {
+          "label": "REASONING",
+          "score": -0.49448088
+        }
+      ],
+      "scoreKind": "cosine_similarity",
+      "classifierMs": 31.43,
+      "inputTokens": 71,
+      "contextMode": "full history",
+      "firstEventMs": null,
+      "terminalEventMs": null,
+      "backendFirstEventMs": null,
+      "backendTerminalEventMs": null,
+      "bodySha256": "a11665f0afba35b9679d1cfc825ba6ead0d4de153577e5a5f023c9c0509d1029",
+      "receiptCount": 1
+    },
+    {
+      "title": "Math proof · full history",
+      "requestId": "history-proof_vs_fact-high",
+      "classifierCorrelationId": "6206668f634a49808d32000000000001",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "effectiveModel": "Qwen/Qwen3-1.7B",
+      "forwardedModel": "Qwen/Qwen3-1.7B",
+      "receivedModel": "Qwen/Qwen3-1.7B",
+      "outputLimit": 32,
+      "receivedOutputLimit": 32,
+      "selectedBackend": "Large vLLM VCR",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "topLabel": "REASONING",
+      "ranks": [
+        {
+          "label": "REASONING",
+          "score": 0.9869054
+        },
+        {
+          "label": "MEDIUM",
+          "score": -0.21444905
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.33792672
+        },
+        {
+          "label": "SIMPLE",
+          "score": -0.45848495
+        }
+      ],
+      "scoreKind": "cosine_similarity",
+      "classifierMs": 72.1,
+      "inputTokens": 96,
+      "contextMode": "full history",
+      "firstEventMs": null,
+      "terminalEventMs": null,
+      "backendFirstEventMs": null,
+      "backendTerminalEventMs": null,
+      "bodySha256": "ce35d94b291b9264c089bcf12ed55c5fb6bdd6241f8d0075c7eb626d5a94d76c",
+      "receiptCount": 1
+    },
+    {
+      "title": "Math proof · final message only",
+      "requestId": "history-proof_vs_fact-latest-turn-only",
+      "classifierCorrelationId": "620666a8282649808d32000000000003",
+      "requestedModel": "Qwen/Qwen3-0.6B",
+      "effectiveModel": "Qwen/Qwen3-0.6B",
+      "forwardedModel": "Qwen/Qwen3-0.6B",
+      "receivedModel": "Qwen/Qwen3-0.6B",
+      "outputLimit": 32,
+      "receivedOutputLimit": 32,
+      "selectedBackend": "Small vLLM VCR",
+      "path": "/v1/chat/completions",
+      "stream": false,
+      "topLabel": "MEDIUM",
+      "ranks": [
+        {
+          "label": "MEDIUM",
+          "score": 0.97860014
+        },
+        {
+          "label": "SIMPLE",
+          "score": 0.10804524
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.13014463
+        },
+        {
+          "label": "REASONING",
+          "score": -0.4102731
+        }
+      ],
+      "scoreKind": "cosine_similarity",
+      "classifierMs": 21.29,
+      "inputTokens": 32,
+      "contextMode": "final message only",
+      "firstEventMs": null,
+      "terminalEventMs": null,
+      "backendFirstEventMs": null,
+      "backendTerminalEventMs": null,
+      "bodySha256": "a0569ab7423d17631cfcf94ee12b15f8c6d4aab687c5c4bdeddb90d635c3d2e2",
+      "receiptCount": 1
+    },
+    {
+      "title": "Streaming response",
+      "requestId": "pilot-auto-progressive-sse",
+      "classifierCorrelationId": "620666f66c9f49808d3200000000000a",
+      "requestedModel": "Qwen/Qwen3-1.7B",
+      "effectiveModel": "Qwen/Qwen3-0.6B",
+      "forwardedModel": "Qwen/Qwen3-0.6B",
+      "receivedModel": "Qwen/Qwen3-0.6B",
+      "outputLimit": 8,
+      "receivedOutputLimit": 8,
+      "selectedBackend": "Small vLLM VCR",
+      "path": "/v1/chat/completions",
+      "stream": true,
+      "topLabel": "SIMPLE",
+      "ranks": [
+        {
+          "label": "SIMPLE",
+          "score": 0.82416046
+        },
+        {
+          "label": "MEDIUM",
+          "score": 0.47810444
+        },
+        {
+          "label": "COMPLEX",
+          "score": -0.26270145
+        },
+        {
+          "label": "REASONING",
+          "score": -0.5633716
+        }
+      ],
+      "scoreKind": "cosine_similarity",
+      "classifierMs": 18.47,
+      "inputTokens": 30,
+      "contextMode": "single-turn request",
+      "firstEventMs": 92.72,
+      "terminalEventMs": 232.86,
+      "backendFirstEventMs": 61.45,
+      "backendTerminalEventMs": 201.64,
+      "bodySha256": "1695a4e774fcae8917f76533236c37f3f21353f5dd74f50c10f3124175d887eb",
+      "receiptCount": 1
+    }
+  ]
+}
